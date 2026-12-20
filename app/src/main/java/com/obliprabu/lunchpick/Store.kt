@@ -188,7 +188,7 @@ class Store(context: Context) {
 
     fun stopTrying(food: String) = put("tries", set("tries").filterNot { it.startsWith("$food:") }.toSet())
 
-    fun today() = System.currentTimeMillis() / 86_400_000L
+    fun today() = LunchPicker.localDay(System.currentTimeMillis())
 
     /** Household-wide: only show the cheaper dishes. */
     var budget: Boolean

@@ -131,6 +131,10 @@ object LunchPicker {
             )
     }
 
+    /** Days since 1970 by the clock on the wall, so a new day starts at local midnight. */
+    fun localDay(millis: Long, zone: java.util.TimeZone = java.util.TimeZone.getDefault()) =
+        (millis + zone.getOffset(millis)) / 86_400_000L
+
     /** What goes in the lunchbox besides the main dish. */
     val PACKING = listOf("\uD83E\uDD64 A drink", "\uD83C\uDF4E A fruit", "\uD83C\uDF6A A snack", "\uD83E\uDD44 A spoon or fork", "\uD83E\uDDFB A napkin", "\u2744\uFE0F An ice pack")
 

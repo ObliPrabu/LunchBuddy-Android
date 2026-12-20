@@ -174,6 +174,16 @@ class LunchPickerTest {
     }
 
     @Test
+    fun aNewDayStartsAtLocalMidnight() {
+        val zone = java.util.TimeZone.getTimeZone("America/New_York")
+        val evening = java.time.Instant.parse("2026-12-16T23:30:00Z").toEpochMilli() // 6:30 pm there
+        val night = java.time.Instant.parse("2026-12-17T01:00:00Z").toEpochMilli() // 8 pm, same day
+        val morning = java.time.Instant.parse("2026-12-17T05:30:00Z").toEpochMilli() // 12:30 am
+        assertEquals(LunchPicker.localDay(evening, zone), LunchPicker.localDay(night, zone))
+        assertEquals(LunchPicker.localDay(evening, zone) + 1, LunchPicker.localDay(morning, zone))
+    }
+
+    @Test
     fun dataIsConsistent() {
         assertEquals(LunchData.dishes.size, LunchData.dishes.map { it.name }.toSet().size)
         assertTrue(LunchData.dishes.all { dish -> dish.needs.all(everything::contains) })
