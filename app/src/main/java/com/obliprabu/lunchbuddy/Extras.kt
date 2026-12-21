@@ -123,16 +123,19 @@ fun MainActivity.askIfTheyLikedIt(dish: Dish) {
 fun MainActivity.weekScreen(page: LinearLayout) {
     page.add(text("This week", 34f, bold = true))
     kidPicker(page)
-    page.add(text("School lunches, Monday to Friday.", 17f, color = R.color.ink_soft), 4)
+    page.add(text("Lunches for every day, weekends too. Pick a cuisine for each day if you like.", 17f, color = R.color.ink_soft), 4)
     packingCard(page)
     page.add(primaryButton("Fill my week") {
         val fill = {
-            val week = LunchPicker.planWeek(store.rules, store.set("usual"), store.set("liked"), store.set("disliked"), budget = store.budget)
+            val week = LunchPicker.planWeek(
+                store.rules, store.set("usual"), store.set("liked"), store.set("disliked"),
+                budget = store.budget, cuisines = LunchPicker.DAYS.map { store.dayCuisine(it) },
+            )
             LunchPicker.DAYS.forEachIndexed { i, day -> store.plan(day, week.getOrNull(i)?.name) }
             render()
         }
         if (LunchPicker.DAYS.all { store.planned(it) == null }) fill()
-        else confirm("Replace the whole week with new ideas?", "Replace", fill)
+        else confirm("Replace the whole week with new ideas? Days with no match for their cuisine are left empty.", "Replace", fill)
     }, 12)
     val needed = mutableSetOf<String>()
     for (day in LunchPicker.DAYS) {
@@ -161,9 +164,19 @@ fun MainActivity.weekScreen(page: LinearLayout) {
                     render(toTop = true)
                 }, 8, WRAP_CONTENT)
             }
+            add(plainButton("Cuisine: ${store.dayCuisine(day).title}") {
+                AlertDialog.Builder(context).setTitle("Cuisine for $day")
+                    .setItems(Cuisine.entries.map { it.title }.toTypedArray()) { _, i ->
+                        store.setDayCuisine(day, Cuisine.entries[i])
+                        render()
+                    }
+                    .show()
+            }, 4, WRAP_CONTENT)
             add(plainButton("Choose") {
+                val cuisine = store.dayCuisine(day)
                 val choices = Catalog.dishes
                     .filter { Meal.LUNCH.id in it.meals && LunchPicker.isSafe(it, store.rules) }
+                    .filter { cuisine == Cuisine.ANY || cuisine.id in it.cuisines }
                     .sortedWith(compareBy<Dish> { it.name in store.set("disliked") }.thenBy { it.name })
                 AlertDialog.Builder(context).setTitle(day)
                     .setItems(choices.map { it.name }.toTypedArray()) { _, i ->

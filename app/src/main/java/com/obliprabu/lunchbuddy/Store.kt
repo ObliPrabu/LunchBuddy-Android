@@ -67,13 +67,13 @@ class Store(context: Context) {
     fun removeKid(id: Int) {
         if (kids.size < 2) return
         val edit = prefs.edit().putStringSet("kids", (kids - id).map { it.toString() }.toSet()).remove("name_$id")
-        (PER_KID + LunchPicker.DAYS.map { "plan_$it" }).forEach { edit.remove(key(it, id)) }
+        (PER_KID + LunchPicker.DAYS.flatMap { listOf("plan_$it", "dayc_$it") }).forEach { edit.remove(key(it, id)) }
         edit.apply()
     }
 
     // The first kid keeps the plain keys, so nothing saved before kids existed is lost.
     private fun key(name: String, id: Int = kid) =
-        if (id == 0 || (name !in PER_KID && !name.startsWith("plan_"))) name else "k${id}_$name"
+        if (id == 0 || (name !in PER_KID && !name.startsWith("plan_") && !name.startsWith("dayc_"))) name else "k${id}_$name"
 
     fun set(name: String): Set<String> = prefs.getStringSet(key(name), emptySet()).orEmpty().toSet()
 
@@ -95,6 +95,15 @@ class Store(context: Context) {
     }
 
     fun planned(day: String): String? = prefs.getString(key("plan_$day"), null)
+
+    /** The cuisine chosen for this day of the week (ANY when none). */
+    fun dayCuisine(day: String): Cuisine {
+        val id = prefs.getString(key("dayc_$day"), null)
+        return Cuisine.entries.firstOrNull { it.id == id } ?: Cuisine.ANY
+    }
+
+    fun setDayCuisine(day: String, cuisine: Cuisine) =
+        prefs.edit().putString(key("dayc_$day"), cuisine.id.ifEmpty { null }).apply()
 
     fun plan(day: String, dish: String?) = prefs.edit().putString(key("plan_$day"), dish).apply()
 
@@ -120,6 +129,9 @@ class Store(context: Context) {
                 "plan" to LunchPicker.DAYS.mapNotNull { day ->
                     prefs.getString(key("plan_$day", id), null)?.let { day to it }
                 }.toMap(),
+                "dayCuisine" to LunchPicker.DAYS.mapNotNull { day ->
+                    prefs.getString(key("dayc_$day", id), null)?.let { day to it }
+                }.toMap(),
             ) + LISTS.associateWith { list(it) }
         },
     )
@@ -138,6 +150,7 @@ class Store(context: Context) {
             edit.putBoolean(key("glutenFree", id), kid["glutenFree"] == true)
             LISTS.forEach { edit.putStringSet(key(it, id), strings(kid[it])) }
             (kid["plan"] as? Map<*, *>)?.forEach { (day, dish) -> edit.putString(key("plan_$day", id), dish as? String) }
+            (kid["dayCuisine"] as? Map<*, *>)?.forEach { (day, c) -> edit.putString(key("dayc_$day", id), c as? String) }
         }
         edit.putStringSet("kids", saved.mapNotNull { (it["id"] as? Number)?.toInt()?.toString() }.toSet())
         edit.putStringSet("shopping", strings(data["shopping"]))
@@ -155,7 +168,7 @@ class Store(context: Context) {
 
     private fun clear(edit: android.content.SharedPreferences.Editor) {
         for (id in kids) {
-            (PER_KID + LunchPicker.DAYS.map { "plan_$it" }).forEach { edit.remove(key(it, id)) }
+            (PER_KID + LunchPicker.DAYS.flatMap { listOf("plan_$it", "dayc_$it") }).forEach { edit.remove(key(it, id)) }
             edit.remove("name_$id")
         }
         listOf("kids", "kid", "shopping", "bought", "setUp").forEach { edit.remove(it) }

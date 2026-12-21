@@ -118,13 +118,24 @@ class LunchPickerTest {
     }
 
     @Test
-    fun weekHasFiveDifferentSafeLunches() {
+    fun weekHasSevenDifferentSafeLunches() {
         val rules = Rules(Diet.VEGAN, blockedAllergens = setOf("Peanut"))
         val week = LunchPicker.planWeek(rules, emptySet(), setOf("Chickpea salad"), setOf("Avocado toast"))
-        assertEquals(5, week.map { it.name }.toSet().size)
-        assertEquals("Chickpea salad", week.first().name)
-        assertTrue(week.none { it.name == "Avocado toast" })
-        assertTrue(week.all { LunchPicker.isSafe(it, rules) && "lunch" in it.meals })
+        assertEquals(7, week.map { it!!.name }.toSet().size)
+        assertEquals("Chickpea salad", week.first()!!.name)
+        assertTrue(week.none { it!!.name == "Avocado toast" })
+        assertTrue(week.all { LunchPicker.isSafe(it!!, rules) && "lunch" in it.meals })
+    }
+
+    @Test
+    fun eachDayCanHaveItsOwnCuisine() {
+        val days = listOf(Cuisine.ITALIAN, Cuisine.ANY, Cuisine.MEXICAN, Cuisine.ANY, Cuisine.INDIAN, Cuisine.THAI, Cuisine.JAPANESE)
+        val week = LunchPicker.planWeek(Rules(), emptySet(), emptySet(), emptySet(), cuisines = days)
+        assertEquals(7, week.size)
+        days.forEachIndexed { i, c ->
+            if (c != Cuisine.ANY) assertTrue("${c.title} day: ${week[i]?.name}", c.id in week[i]!!.cuisines)
+        }
+        assertEquals(7, week.map { it!!.name }.toSet().size)
     }
 
     @Test
@@ -151,7 +162,7 @@ class LunchPickerTest {
             assertTrue(meal.title, ideas.size >= 3)
             assertTrue(ideas.all { LunchPicker.isBudget(it.dish) })
         }
-        assertEquals(5, LunchPicker.planWeek(Rules(), emptySet(), emptySet(), emptySet(), budget = true).size)
+        assertEquals(7, LunchPicker.planWeek(Rules(), emptySet(), emptySet(), emptySet(), budget = true).size)
     }
 
     @Test

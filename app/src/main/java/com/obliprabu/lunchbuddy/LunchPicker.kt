@@ -164,9 +164,11 @@ object LunchPicker {
             .toSet()
 
     /**
-     * Lunches for Monday to Friday: different dishes, safe for this kid and never
-     * ones they turned down. Liked ones come first, then those needing least
-     * beyond what is normally given. [random] breaks ties so weeks differ.
+     * Lunches for every day of the week: different dishes, safe for this kid and never
+     * ones they turned down. Each day may have its own cuisine ([cuisines] is in [DAYS]
+     * order; missing or ANY means no preference). Liked ones come first, then those
+     * needing least beyond what is normally given. [random] breaks ties so weeks differ.
+     * A day is null when nothing safe fits its cuisine.
      */
     fun planWeek(
         rules: Rules,
@@ -175,16 +177,22 @@ object LunchPicker {
         disliked: Set<String>,
         random: Random = Random,
         budget: Boolean = false,
-    ): List<Dish> {
+        cuisines: List<Cuisine> = emptyList(),
+    ): List<Dish?> {
         val unsafe = unsafeFoods(rules)
-        return Catalog.dishes
+        val pool = Catalog.dishes
             .filter { Meal.LUNCH.id in it.meals && it.needs.none(unsafe::contains) && it.name !in disliked && (!budget || isBudget(it)) }
             .shuffled(random)
             .sortedWith(compareBy<Dish> { it.name !in liked }.thenBy { dish -> dish.needs.count { it !in usual } })
-            .take(DAYS.size)
+        val used = mutableSetOf<String>()
+        return DAYS.indices.map { i ->
+            val cuisine = cuisines.getOrNull(i) ?: Cuisine.ANY
+            pool.firstOrNull { it.name !in used && (cuisine == Cuisine.ANY || cuisine.id in it.cuisines) }
+                ?.also { used.add(it.name) }
+        }
     }
 
-    val DAYS = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+    val DAYS = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
     /** How long to set a timer for a step, or null if it names no time. The lower number, to check early. */
     fun stepMinutes(step: String): Int? {

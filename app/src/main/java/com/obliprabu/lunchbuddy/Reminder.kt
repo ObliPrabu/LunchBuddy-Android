@@ -12,10 +12,10 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import java.util.Calendar
 
-/** The school day [daysAhead] from now, or null at the weekend. */
+/** The day [daysAhead] from now, Monday to Sunday. */
 fun schoolDay(daysAhead: Int): String? {
     val day = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, daysAhead) }.get(Calendar.DAY_OF_WEEK)
-    return LunchPicker.DAYS.getOrNull(day - Calendar.MONDAY)
+    return LunchPicker.DAYS.getOrNull((day + 5) % 7)
 }
 
 /** A notification around 6 pm with tomorrow's planned lunch. */
