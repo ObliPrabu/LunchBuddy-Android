@@ -2,18 +2,18 @@
 
 First, set your admin address (none of these are committed):
 - Android: add `ADMIN_EMAIL=you@example.com` to `local.properties`.
-- iOS: create `LunchPick/Admin.plist` with a string key `email` holding the address.
+- iOS: create `LunchBuddy/Admin.plist` with a string key `email` holding the address.
 - Database: copy `firestore.rules.example` to `firestore.rules` and put the address in it.
 
-1. Go to https://console.firebase.google.com and create a project called LunchPick (Analytics is not needed).
+1. Go to https://console.firebase.google.com and create a project called LunchBuddy (Analytics is not needed).
 2. Build > Authentication > Get started > Sign-in method > Google > Enable > Save. Also enable Email/Password.
 3. Project settings > Add app > Android.
-   - Package name: com.obliprabu.lunchbagbuddy
+   - Package name: com.obliprabu.lunchbuddy
    - SHA-1 (this Mac's debug key): 28:C6:C7:24:2B:3C:77:48:F0:3B:C7:7B:B5:38:0E:C9:53:D3:95:10
    - Download google-services.json into the Android project's app/ folder.
 4. Project settings > Add app > Apple.
-   - Bundle ID: com.obliprabu.lunchbagbuddy
-   - Download GoogleService-Info.plist into the iOS project's LunchPick/ folder.
+   - Bundle ID: com.obliprabu.lunchbuddy
+   - Download GoogleService-Info.plist into the iOS project's LunchBuddy/ folder.
 5. In the iOS project.yml, set GOOGLE_REVERSED_CLIENT_ID to the REVERSED_CLIENT_ID value from that plist,
    then run: xcodegen generate
 

@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import android.text.InputType
 import android.widget.LinearLayout

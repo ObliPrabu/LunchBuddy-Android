@@ -6,7 +6,7 @@ plugins {
 
 // Google sign-in needs Firebase's config file. Without it the app still builds
 // and runs; the Google button just says it isn't set up yet.
-if (file("google-services.json").takeIf { it.exists() }?.readText()?.contains("com.obliprabu.lunchbagbuddy") == true) {
+if (file("google-services.json").takeIf { it.exists() }?.readText()?.contains("com.obliprabu.lunchbuddy") == true) {
     apply(plugin = "com.google.gms.google-services")
 }
 
@@ -20,11 +20,11 @@ android {
         buildConfig = true
     }
 
-    namespace = "com.obliprabu.lunchpick"
+    namespace = "com.obliprabu.lunchbuddy"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.obliprabu.lunchbagbuddy"
+        applicationId = "com.obliprabu.lunchbuddy"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

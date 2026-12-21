@@ -1,11 +1,11 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 
 /** Everything the app remembers, kept on this phone only. */
 class Store(context: Context) {
-    val prefs = context.getSharedPreferences("lunchpick", Context.MODE_PRIVATE)
+    val prefs = context.getSharedPreferences("lunchbuddy", Context.MODE_PRIVATE)
 
     /** True once someone has signed in or chosen to continue without an account. */
     var entered: Boolean

@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks

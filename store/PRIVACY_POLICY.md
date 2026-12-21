@@ -1,8 +1,8 @@
-# LunchBag Buddy privacy policy
+# Lunch Buddy privacy policy
 
 _Last updated: [DATE]. Contact: [YOUR CONTACT EMAIL]._
 
-LunchBag Buddy helps parents decide what to give their kids to eat. It is made for parents and other adults, not for children to use.
+Lunch Buddy helps parents decide what to give their kids to eat. It is made for parents and other adults, not for children to use.
 
 ## What we keep, and where
 

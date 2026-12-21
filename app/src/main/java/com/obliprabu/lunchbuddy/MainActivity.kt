@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -204,7 +204,7 @@ class MainActivity : AppCompatActivity() {
                 topMargin = dp(48)
             },
         )
-        page.add(centered("Welcome to LunchBag Buddy", 30f, bold = true), 8)
+        page.add(centered("Welcome to Lunch Buddy", 30f, bold = true), 8)
         page.add(centered("Know what to feed your kid in seconds.", 16f, color = R.color.ink_soft), 4)
         page.add(primaryButton("Sign in") { form = "in"; render(toTop = true) }, 40)
         page.add(plainButton("Sign up") { form = "up"; render(toTop = true) })
@@ -589,12 +589,28 @@ class MainActivity : AppCompatActivity() {
                 LunchPicker.stepMinutes(step)?.let { timerButton(this, "${dish.name}:$index", it) }
             }
         }, 12)
+        page.add(card {
+            addView(text("Watch how it's made", 18f, bold = true))
+            add(primaryButton("\u25B6 YouTube (best step-by-step)") { openVideo(VideoSite.YOUTUBE, dish) }, 8)
+            for (site in listOf(VideoSite.TIKTOK, VideoSite.INSTAGRAM, VideoSite.FACEBOOK)) {
+                add(plainButton(site.label) { openVideo(site, dish) }, 4)
+            }
+            add(text("Don't have TikTok? Switch to a YouTube, Instagram or Facebook video.", 14f, color = R.color.ink_soft), 6)
+        }, 12)
         page.add(labelWarning(), 16)
         page.add(plainButton("All done!") {
             back()
             askIfTheyLikedIt(dish)
         }, 16)
         page.add(primaryButton("Got everything?") { checkIngredients(dish) }, 8)
+    }
+
+    private fun openVideo(site: VideoSite, dish: Dish) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, LunchPicker.videoLink(site, dish.name).toUri()))
+        } catch (e: Exception) {
+            Toast.makeText(this, "Couldn't open ${site.label}. Try another one.", Toast.LENGTH_SHORT).show()
+        }
     }
 
     /** Cheers them on if every ingredient is ticked, otherwise kindly offers another dish. */
@@ -888,7 +904,7 @@ class MainActivity : AppCompatActivity() {
     private fun writeEmail(to: List<String>, hidden: Boolean) {
         val intent = Intent(Intent.ACTION_SENDTO, "mailto:".toUri())
             .putExtra(if (hidden) Intent.EXTRA_BCC else Intent.EXTRA_EMAIL, to.toTypedArray())
-            .putExtra(Intent.EXTRA_SUBJECT, "LunchBag Buddy")
+            .putExtra(Intent.EXTRA_SUBJECT, "Lunch Buddy")
         try {
             startActivity(intent)
         } catch (e: ActivityNotFoundException) {

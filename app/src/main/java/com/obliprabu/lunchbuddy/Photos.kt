@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -21,7 +21,7 @@ object Photos {
     /** Where the camera should write, and the address to give it. */
     fun cameraTarget(context: Context): Pair<File, Uri> {
         val shot = File(File(context.cacheDir, "shots").apply { mkdirs() }, "new.jpg")
-        return shot to FileProvider.getUriForFile(context, "com.obliprabu.lunchbagbuddy.photos", shot)
+        return shot to FileProvider.getUriForFile(context, "com.obliprabu.lunchbuddy.photos", shot)
     }
 
     /** Saves a picture from a file, turned upright and shrunk so it stays small. */

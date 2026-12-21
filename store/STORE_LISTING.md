@@ -1,6 +1,6 @@
 # Store listing (draft)
 
-**Name:** LunchBag Buddy
+**Name:** Lunch Buddy
 **Apple subtitle (30):** What should my kid eat?
 **Google short description (80):** Meal ideas for your kid from the food you have, with allergies and diets built in.
 **Category:** Food & Drink (Apple and Google)
@@ -8,7 +8,7 @@
 
 **Long description**
 
-Can't decide what to give your kid? LunchBag Buddy turns what you have at home into ideas in seconds.
+Can't decide what to give your kid? Lunch Buddy turns what you have at home into ideas in seconds.
 
 - Tell us how your kid eats: everything, vegetarian or vegan, gluten-free, plus allergies and foods they won't eat. Dishes that don't fit never show up.
 - "Are you tired?" Pick no-cook, quick or full recipes.
@@ -21,7 +21,7 @@ Can't decide what to give your kid? LunchBag Buddy turns what you have at home i
 - Share with another parent. Evening reminder and a Home Screen widget.
 - Sign in to keep everything on all your devices, or use it without an account.
 
-Always check food labels. LunchBag Buddy knows typical ingredients and is not medical advice.
+Always check food labels. Lunch Buddy knows typical ingredients and is not medical advice.
 
 **Notes for review**
 - Sign-in options: Google, email, or no account.

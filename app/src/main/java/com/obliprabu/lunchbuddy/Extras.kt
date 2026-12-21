@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import android.content.Intent
 import android.media.RingtoneManager
@@ -343,7 +343,7 @@ fun MainActivity.familyCard(page: LinearLayout) {
             add(text("Anyone with this code can see and change your family, so only give it to the other parent.", 15f, color = R.color.ink_soft), 4)
             add(plainButton("Send the code") {
                 val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(Intent.EXTRA_TEXT, "Our LunchBag Buddy family code: ${code.chunked(4).joinToString("-")}")
+                    .putExtra(Intent.EXTRA_TEXT, "Our Lunch Buddy family code: ${code.chunked(4).joinToString("-")}")
                 startActivity(Intent.createChooser(send, "Send the code"))
             }, 8, WRAP_CONTENT)
             add(plainButton("Stop sharing") {

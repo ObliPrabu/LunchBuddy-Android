@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 /** The kinds of food the admin can add. One choice settles both the group and the diet rules. */
 enum class FoodType(val title: String, val group: String, val kind: String, val emoji: String) {

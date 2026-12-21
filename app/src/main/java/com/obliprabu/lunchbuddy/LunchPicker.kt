@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import kotlin.random.Random
 
@@ -92,7 +92,23 @@ data class Idea(val dish: Dish, val missing: List<String>)
  * Gluten-free is not a filter: every food with gluten has a gluten-free version
  * in shops, so the screens relabel those foods instead (see [Food.label]).
  */
+/** Video sites a recipe can be watched on. YouTube is first because it explains steps best. */
+enum class VideoSite(val label: String) { YOUTUBE("YouTube"), TIKTOK("TikTok"), INSTAGRAM("Instagram"), FACEBOOK("Facebook") }
+
 object LunchPicker {
+    /** A search for this dish on the chosen site (we link to searches, so links never go stale). */
+    fun videoLink(site: VideoSite, dishName: String): String {
+        val words = "$dishName recipe for kids"
+        val q = java.net.URLEncoder.encode(words, "UTF-8")
+        return when (site) {
+            VideoSite.YOUTUBE -> "https://www.youtube.com/results?search_query=$q"
+            VideoSite.TIKTOK -> "https://www.tiktok.com/search?q=$q"
+            VideoSite.INSTAGRAM -> "https://www.instagram.com/explore/tags/" +
+                dishName.lowercase().filter { it.isLetterOrDigit() } + "recipe/"
+            VideoSite.FACEBOOK -> "https://www.facebook.com/search/videos/?q=$q"
+        }
+    }
+
     const val MAX_MISSING = 2
 
     /** Foods that cost more, so dishes without them are the budget ones. */

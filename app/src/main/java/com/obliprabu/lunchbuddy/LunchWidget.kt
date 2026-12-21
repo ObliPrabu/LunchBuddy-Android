@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

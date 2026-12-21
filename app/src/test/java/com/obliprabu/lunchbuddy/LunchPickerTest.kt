@@ -1,4 +1,4 @@
-package com.obliprabu.lunchpick
+package com.obliprabu.lunchbuddy
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -187,5 +187,13 @@ class LunchPickerTest {
     fun dataIsConsistent() {
         assertEquals(LunchData.dishes.size, LunchData.dishes.map { it.name }.toSet().size)
         assertTrue(LunchData.dishes.all { dish -> dish.needs.all(everything::contains) })
+    }
+
+    @Test
+    fun videoLinksSearchEachSite() {
+        assertTrue(LunchPicker.videoLink(VideoSite.YOUTUBE, "Mac & cheese")
+            .startsWith("https://www.youtube.com/results?search_query=Mac+%26+cheese+recipe"))
+        assertEquals("https://www.instagram.com/explore/tags/maccheeserecipe/",
+            LunchPicker.videoLink(VideoSite.INSTAGRAM, "Mac & cheese"))
     }
 }
