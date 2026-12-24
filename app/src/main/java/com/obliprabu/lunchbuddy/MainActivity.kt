@@ -175,6 +175,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         setContentView(root)
+        // A rebuilt screen is not always handed the system bar sizes again, so ask for them.
+        ViewCompat.requestApplyInsets(root)
         view.post { view.scrollTo(0, y) }
     }
 
